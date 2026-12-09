@@ -1,2 +1,3 @@
-![GitHub Metrics](https://metrics.lecoq.io/oaoaoaoaoammm?template=classic&languages=1)
-
+<p align="center">
+  <img src="./github-metrics.svg" alt="GitHub Metrics" width="480">
+</p>
