@@ -1,0 +1,50 @@
+
+name: GitHub Profile Metrics
+
+on:
+  schedule:
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+
+jobs:
+  metrics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Generate GitHub Metrics
+        uses: lowlighter/metrics@65836723097537a54cd8eb90f61839426b4266b6
+
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          committer_token: ${{ secrets.GITHUB_TOKEN }}
+
+          use_prebuilt_image: "no"
+
+          user: oaoaoaoaoammm
+          filename: github-metrics.svg
+
+          template: classic
+          base: header, activity, community, repositories
+
+          config_timezone: Europe/Moscow
+          config_display: regular
+          config_animations: "no"
+          config_octicon: "yes"
+
+          base_indepth: "yes"
+
+          repositories: 100
+          repositories_forks: "no"
+          repositories_affiliations: owner
+
+          plugin_languages: "yes"
+          plugin_languages_sections: most-used
+          plugin_languages_limit: 8
+          plugin_languages_details: percentage
+          plugin_languages_colors: github
+          plugin_languages_other: "yes"
+          plugin_languages_indepth: "no"
