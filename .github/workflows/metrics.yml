@@ -9,15 +9,21 @@ on:
 jobs:
   metrics:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
 
     permissions:
       contents: write
 
     steps:
+      - name: Pull pinned Metrics image
+        run: |
+          IMAGE="ghcr.io/lowlighter/metrics@sha256:257392f90340f916cb8b815026f259399f6b246d3eb7de38b58bfe7a07bd5b65"
+          docker pull "$IMAGE"
+          docker tag "$IMAGE" metrics:3.34.0
+          docker image inspect metrics:3.34.0 > /dev/null
+
       - name: Generate GitHub Metrics
         uses: lowlighter/metrics@65836723097537a54cd8eb90f61839426b4266b6
-
         with:
           token: ${{ secrets.METRICS_TOKEN }}
           committer_token: ${{ secrets.GITHUB_TOKEN }}
